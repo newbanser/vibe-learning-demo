@@ -584,7 +584,8 @@
       .wenhou { font-size: 18px; }
     }
     @media (min-width: 760px) {
-      :root { --bian-ju: 32px; }
+      /* 桌面沿用同一单列，按屏宽适当放宽，不另做两栏 */
+      :root { --zui-kuan: clamp(540px, 42vw, 640px); --bian-ju: clamp(32px, 3vw, 40px); }
       body { background: radial-gradient(80% 50% at 50% 0%, #131820 0%, var(--bg) 62%); }
       #app { border-left: 1px solid var(--xian-ruo); border-right: 1px solid var(--xian-ruo); }
       .chouti { border-left: 1px solid transparent; border-right: 1px solid transparent; }
