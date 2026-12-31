@@ -30,13 +30,10 @@
     body {
       margin: 0;
       min-height: 100vh;
+      background: var(--bg);
       color: var(--wen);
       font: 15px/1.65 var(--ziyuan);
       -webkit-font-smoothing: antialiased;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background: radial-gradient(ellipse at 50% 35%, #334046 0%, #141c23 40%, var(--bg) 78%);
     }
     #app {
       width: 100%;
@@ -595,7 +592,7 @@
     .qidong {
       position: fixed; inset: 0; z-index: 100;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-      background: radial-gradient(ellipse at 50% 35%, #334046 0%, #141c23 40%, var(--bg) 78%);
+      background: var(--bg);
       color: var(--wen);
       transition: opacity .22s ease;
     }
