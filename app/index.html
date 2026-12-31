@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#000008">
   <meta name="robots" content="noindex, nofollow">
   <title>VIBE LEARNING · AI 产品经理</title>
+  <link rel="preload" as="image" href="./白露-欢迎.png" fetchpriority="high">
   <style>
     :root {
       --bg: #000008;
@@ -593,6 +594,26 @@
       h2 { font-size: 27px; }
       .ka-tou h2 { font-size: 16px; }
     }
+
+    /* 进入页面先显示加载态，首屏白露立绘就绪后收起 */
+    .qidong {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: radial-gradient(ellipse at 50% 35%, #1c2a24 0%, #0d1318 45%, var(--bg) 78%);
+      color: var(--wen);
+      transition: opacity .22s ease;
+    }
+    .qidong.yin { opacity: 0; pointer-events: none; }
+    .qidong[hidden] { display: none; }
+    .qidong-biao { width: min(46vw, 170px); height: auto; }
+    .qidong-zhuan {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(200, 250, 100, .22); border-top-color: var(--zhu);
+      animation: qidong-zhuan 1s linear infinite;
+    }
+    .qidong p { margin: 0; color: var(--ci); font-size: 13px; letter-spacing: .08em; }
+    @keyframes qidong-zhuan { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .qidong-zhuan { animation: none; } .qidong { transition: none; } }
   </style>
 </head>
 <body>
@@ -632,6 +653,11 @@
       </symbol>
     </defs>
   </svg>
+  <div id="qidong" class="qidong" role="status" aria-live="polite">
+    <svg class="qidong-biao" viewBox="93.014 0 886.17 86.992" role="img" aria-label="VIBE LEARNING"><use href="#vl-top"/></svg>
+    <span class="qidong-zhuan" aria-hidden="true"></span>
+    <p>正在加载…</p>
+  </div>
   <main id="app"></main>
   <script type="module" src="./界面.mjs"></script>
 </body>

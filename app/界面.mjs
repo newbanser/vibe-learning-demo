@@ -48,7 +48,7 @@ function 过场剧情 ({ 台词, 选项, 句序 = 0, 名字 = '白露', 弹窗 =
   ).join('')
   return `<section class="huanying">
     <div class="huanying-chang">
-      <img class="huanying-lihui" src="./白露-欢迎.png" alt="白露立绘">
+      <img class="huanying-lihui" src="./白露-欢迎.png" alt="白露立绘" fetchpriority="high" decoding="async">
       ${末句 ? `<div class="huanying-caozuo">${选项按钮}</div>` : ''}
       <div class="huanying-duihua"${末句 ? ' tabindex="-1"' : ` tabindex="0" role="button" aria-label="${esc(台词[句序])}，点按或按回车继续"`}>
         <p class="huanying-ming">${esc(名字)}</p>
@@ -233,6 +233,35 @@ export function 启动 (app, 引擎 = 建学习引擎(), 直达 = '') {
     地图展开 = !地图展开
     渲染()
     app.querySelector('.chouti-shoubing')?.focus?.({ preventScroll: true })
+  }
+
+  // SOURCE: 学习端.md 7.4 载入 — 首屏立绘就绪后再收加载态；失败不挡页面，其余立绘随后预载。
+  function 收启动遮罩 () {
+    const 遮罩 = app.ownerDocument?.getElementById?.('qidong')
+    if (!遮罩) return
+    let 已收 = false
+    const 收 = () => {
+      if (已收) return
+      已收 = true
+      遮罩.classList?.add('yin')
+      setTimeout(() => { 遮罩.hidden = true }, 220)
+    }
+    const 首图 = 页 === 欢迎 ? app.querySelector('.huanying-lihui')
+      : 页 === 主页 ? app.querySelector('.mubiao-lihui') : null
+    const 窗 = app.ownerDocument?.defaultView
+    const 预热 = () => {
+      if (!窗?.Image) return
+      for (const 源 of ['./白露.png', './白露-出题.png', './白露-追问.png', './白露-鼓励.png']) {
+        const 图 = new 窗.Image()
+        图.src = 源
+      }
+    }
+    if (typeof 窗?.requestIdleCallback === 'function') 窗.requestIdleCallback(预热, { timeout: 2000 })
+    else setTimeout(预热, 300)
+    if (!首图 || 首图.complete) { 收(); return }
+    const 定时 = setTimeout(收, 12000)
+    首图.addEventListener('load', () => { clearTimeout(定时); 收() }, { once: true })
+    首图.addEventListener('error', () => { clearTimeout(定时); 收() }, { once: true })
   }
 
   // 面板与抽屉均从学习引擎接口派生，不新增存储字段。
@@ -817,6 +846,7 @@ export function 启动 (app, 引擎 = 建学习引擎(), 直达 = '') {
     清深链()
   }
   渲染()
+  收启动遮罩()
 }
 
 if (typeof document !== 'undefined') 启动(document.querySelector('#app'), undefined, new URLSearchParams(location.search).get('zhangjie_bianhao'))
