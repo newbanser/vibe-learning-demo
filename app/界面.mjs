@@ -200,7 +200,6 @@ export function 启动 (app, 引擎 = 建学习引擎(), 直达 = '') {
     const 内容 = 是欢迎 ? 欢迎() : 是主页 ? 主页(概况) : 页()
     const 背景锁 = 有地图 && 地图展开 ? ' inert aria-hidden="true"' : ''
     const 提示栏 = 提示 ? `<div class="gao" role="alert"${背景锁}>${提示.shifou_baocun === false ? '未保存 · ' : ''}${esc(提示.yuan_yin)}${提示.ke_fuzhi_wenben ? `<textarea class="zuo" readonly aria-label="复制当前输入">${esc(提示.ke_fuzhi_wenben)}</textarea>` : ''}</div>` : ''
-    app.ownerDocument?.body?.classList.toggle('quan-huanying', 是欢迎)
     if (是欢迎) {
       app.className = 'ye ye-huanying'
       app.innerHTML = `${提示栏}<main class="zhuti">${内容}</main>`
