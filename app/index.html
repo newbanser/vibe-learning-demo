@@ -30,12 +30,12 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg);
       color: var(--wen);
       font: 15px/1.65 var(--ziyuan);
       -webkit-font-smoothing: antialiased;
     }
-    body.quan-huanying {
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background: radial-gradient(ellipse at 50% 35%, #334046 0%, #141c23 40%, var(--bg) 78%);
     }
     #app {
@@ -48,7 +48,7 @@
       flex-direction: column;
       position: relative;
     }
-    #app.ye-ditu { height: 100dvh; background: var(--bg); padding-top: 0; }
+    #app.ye-ditu { height: 100dvh; padding-top: 0; }
     #app.ye-ditu > .dinglan, #app.ye-ditu > .gao { flex: 0 0 auto; }
     #app.ye-ditu > .zhuti { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     #app.ye-ditu .qie-hang { flex: 0 0 auto; }
@@ -586,7 +586,6 @@
     @media (min-width: 760px) {
       /* 桌面沿用同一单列，按屏宽适当放宽，不另做两栏 */
       :root { --zui-kuan: clamp(540px, 42vw, 640px); --bian-ju: clamp(32px, 3vw, 40px); }
-      body { background: radial-gradient(80% 50% at 50% 0%, #131820 0%, var(--bg) 62%); }
       #app { border-left: 1px solid var(--xian-ruo); border-right: 1px solid var(--xian-ruo); }
       .chouti { border-left: 1px solid transparent; border-right: 1px solid transparent; }
       #app.ye-ditu { background: var(--bg); }
@@ -600,7 +599,7 @@
     .qidong {
       position: fixed; inset: 0; z-index: 100;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-      background: radial-gradient(ellipse at 50% 35%, #1c2a24 0%, #0d1318 45%, var(--bg) 78%);
+      background: radial-gradient(ellipse at 50% 35%, #334046 0%, #141c23 40%, var(--bg) 78%);
       color: var(--wen);
       transition: opacity .22s ease;
     }
