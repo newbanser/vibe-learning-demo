@@ -239,6 +239,13 @@
       display: flex; flex-direction: column;
       padding: 0 5% calc(5dvh + env(safe-area-inset-bottom));
     }
+    /* 剧情页只在白露身后留一团局部淡光，全站仍共用黑底 */
+    .huanying::before {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: min(115%, 760px); height: 80dvh;
+      background: radial-gradient(ellipse at 50% 42%, rgba(51, 64, 70, .7) 0%, rgba(20, 28, 35, .42) 40%, rgba(0, 0, 8, 0) 72%);
+    }
     .huanying-chang { padding-top: var(--duihua-wei); }
     .huanying-lihui {
       position: absolute; top: max(9dvh, env(safe-area-inset-top)); left: 50%;
